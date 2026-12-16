@@ -87,11 +87,19 @@ pip install -r requirements.txt
 Create a `.env` file in the project root:
 
 ```env
+# Local LLM
 LLM_BASE_URL=http://127.0.0.1:8080/v1
 LLM_API_KEY=local
 LLM_MODEL=qwen2.5-coder-7b
 
+# Search configuration
 SEARCH_BACKEND=auto
+
+# Job search preferences
+JOB_POSITION=Software Test Engineer
+JOB_LOCATION=Dublin, Ireland
+JOB_KEYWORDS=Python,QA,Selenium,Automation
+JOB_REMOTE_PREFERENCE=Hybrid or Remote
 ```
 
 The search backend can be changed depending on availability. For example, `auto` allows DDGS to select an available backend, while `bing` explicitly selects Bing.

@@ -1,31 +1,39 @@
+import os
+
+from dotenv import load_dotenv
+
 from app.planner import SearchPlanner
 from app.tools.web_search import WebSearch
 
 
 def main():
 
-    # Step 1: Generate search plan
+    load_dotenv()
+
     planner = SearchPlanner()
 
+    position = os.getenv("JOB_POSITION")
+    location = os.getenv("JOB_LOCATION")
+
+    keywords = [
+        keyword.strip()
+        for keyword in os.getenv("JOB_KEYWORDS", "").split(",")
+        if keyword.strip()
+    ]
+
+    remote_preference = os.getenv("JOB_REMOTE_PREFERENCE")
+
     plan = planner.create_plan(
-        position="Software Test Engineer",
-        location="Cork, Ireland",
-        keywords=[
-            "Python",
-            "QA",
-            "Selenium",
-            "Automation"
-        ],
-        remote_preference="Hybrid or Remote"
+        position=position,
+        location=location,
+        keywords=keywords,
+        remote_preference=remote_preference
     )
 
     print("\n========== SEARCH PLAN ==========\n")
-
     print(plan.model_dump_json(indent=4))
 
-    # Step 2: Search the internet
     search_engine = WebSearch()
-
     all_results = []
 
     for query in plan.search_queries:
@@ -37,11 +45,9 @@ def main():
 
         all_results.extend(results)
 
-    # Step 3: Display results
     print("\n========== SEARCH RESULTS ==========\n")
 
     for index, result in enumerate(all_results, start=1):
-
         print(f"\n{index}. {result['title']}")
         print(f"URL: {result['url']}")
         print(f"Description: {result['description']}")
